@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صانعو الأحلام — من التلقين إلى بناء الإنسان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS VARIABLES
+    ============================================ */
+    :root {
+      --teal-dark: #0A3D62;
+      --teal: #0D7377;
+      --teal-light: #11999E;
+      --navy: #1B1464;
+      --coral: #FF6B6B;
+      --coral-dark: #E85555;
+      --gold: #FFD93D;
+      --gold-dark: #E6C235;
+      --cream: #FFF8E7;
+      --lavender: #B8A9C9;
+      --lavender-light: #F0EBF8;
+      --sky: #E8F4FD;
+      --charcoal: #2C3E50;
+      --charcoal-dark: #1A252F;
+      --white: #FFFFFF;
+      --text-dark: #1A252F;
+      --text-light: #FFF8E7;
+
+      --font-display: 'Tajawal', sans-serif;
+      --font-body: 'Cairo', sans-serif;
+      --font-quote: 'Aref Ruqaa', serif;
+
+      --section-padding: clamp(30px, 4vw, 70px);
+      --transition-smooth: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      --focus-ring: rgba(255, 217, 61, 0.75);
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--charcoal-dark);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle noise overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================================
+       HORIZONTAL SLIDES WRAPPER
+    ============================================ */
+    .slides-wrapper {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      height: 100dvh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .slides-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ============================================
+       TYPOGRAPHY — REFINED
+    ============================================ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 6.5rem);
+      letter-spacing: -1px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.8vw, 3.5rem);
+      margin-bottom: 0.4em;
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-size: clamp(1rem, 1.6vw, 1.5rem);
+      font-weight: 700;
+    }
+
+    p {
+      font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+      max-width: 800px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 6px 22px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    /* ============================================
+       QUOTE — SVG HANDWRITING REVEAL
+    ============================================ */
+    .quote {
+      font-family: var(--font-quote);
+      font-size: clamp(1.15rem, 2vw, 1.8rem);
+      line-height: 2;
+      position: relative;
+      padding: 22px 34px;
+      border-radius: 16px;
+      max-width: 800px;
+      margin: 24px auto 0;
+    }
+    .quote .quote-text-original {
+      visibility: visible;
+    }
+    .quote.handwrite-pending .quote-text-original {
+      visibility: visible;
+    }
+    .quote-text-original .hw-word {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+    .quote .handwrite-svg-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 34px;
+      pointer-events: none;
+    }
+    .quote .handwrite-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .quote::before {
+      content: '\275D';
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      font-size: 3.5rem;
+      opacity: 0.2;
+      font-family: serif;
+    }
+
+    .source {
+      font-size: 0.75rem;
+      opacity: 0.55;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .stat-source {
+      font-size: 0.7rem;
+      opacity: 0.5;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ============================================
+       LAYOUT — SECTIONS
+    ============================================ */
+    .section {
+      min-width: 100vw;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: var(--section-padding);
+    }
+
+    .section-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      transition: transform 0.7s var(--transition-smooth), opacity 0.7s var(--transition-smooth);
+    }
+
+    .section:not(.is-current) .section-content {
+      opacity: 0.82;
+      transform: scale(0.985);
+    }
+
+    /* ============================================
+       REVEAL ANIMATIONS (CSS fallback + GSAP enhanced)
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s var(--transition-smooth),
+                  transform 0.7s var(--transition-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.7s var(--transition-smooth),
+                  transform 0.7s var(--transition-smooth);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.7s var(--transition-smooth),
+                  transform 0.7s var(--transition-smooth);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.7s var(--transition-smooth),
+                  transform 0.7s var(--transition-smooth);
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 3D Card Flip Reveal */
+    .reveal-card {
+      opacity: 0;
+      transform: perspective(800px) rotateY(-80deg) scale(0.9);
+      transform-origin: right center;
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal-card.visible {
+      opacity: 1;
+      transform: perspective(800px) rotateY(0deg) scale(1);
+    }
+
+    /* Stagger delays */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+    .stagger-7 { transition-delay: 0.7s; }
+    .stagger-8 { transition-delay: 0.8s; }
+
+    /* ============================================
+       PROGRESS BAR
+    ============================================ */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal-light));
+      z-index: 10000;
+      transition: width 0.4s ease;
+      border-radius: 0 0 0 2px;
+    }
+
+    /* ============================================
+       VERTICAL STEPPER — LEFT SIDE
+    ============================================ */
+    .vertical-stepper {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stepper-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stepper-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      border-radius: 1px;
+    }
+
+    .stepper-progress {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(to bottom, var(--coral), var(--gold));
+      border-radius: 1px;
+      transition: height 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .stepper-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      margin: 5px 0;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      font-family: var(--font-display);
+      font-size: 0.55rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.35);
+      outline: none;
+    }
+
+    .stepper-dot:hover {
+      border-color: rgba(255,255,255,0.5);
+      transform: scale(1.2);
+      background: rgba(0,0,0,0.5);
+    }
+
+    .stepper-dot:focus-visible {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(26, 37, 47, 0.55), 0 0 0 4px var(--focus-ring);
+    }
+
+    .stepper-dot.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+      transform: scale(1.3);
+      box-shadow: 0 0 14px rgba(255, 107, 107, 0.5), 0 0 28px rgba(255, 107, 107, 0.15);
+    }
+
+    .stepper-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 36px;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      padding: 4px 12px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateX(6px);
+    }
+
+    .stepper-dot:hover::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ============================================
+       SLIDE NUMBER BADGE
+    ============================================ */
+    .slide-number {
+      position: absolute;
+      top: 24px;
+      left: 68px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 5;
+      opacity: 0.35;
+    }
+
+    .dark-slide-num {
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+    }
+
+    .light-slide-num {
+      background: rgba(0,0,0,0.05);
+      color: rgba(0,0,0,0.4);
+    }
+
+    /* ============================================
+       ANIMATED GEOMETRIC BACKGROUNDS
+    ============================================ */
+    .geo-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .geo-shape {
+      position: absolute;
+      opacity: 0;
+      will-change: transform;
+    }
+
+    .geo-shape svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ============================================
+       SECTION 0 — HERO
+    ============================================ */
+    .hero-section {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--navy) 40%, var(--teal) 100%);
+      color: var(--text-light);
+      flex-direction: column;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255, 107, 107, 0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(255, 217, 61, 0.1) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .shape-1 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(255, 107, 107, 0.18), transparent 70%);
+      top: 10%; right: -5%;
+    }
+
+    .shape-2 {
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(255, 217, 61, 0.14), transparent 70%);
+      top: 60%; left: 5%;
+    }
+
+    .shape-3 {
+      width: 130px; height: 130px;
+      background: radial-gradient(circle, rgba(184, 169, 201, 0.22), transparent 70%);
+      top: 20%; left: 20%;
+    }
+
+    .shape-4 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(17, 153, 158, 0.12), transparent 70%);
+      bottom: -10%; right: 20%;
+    }
+
+    .shape-5 {
+      width: 70px; height: 70px;
+      background: rgba(255, 107, 107, 0.22);
+      top: 30%; right: 15%;
+    }
+
+    .shape-6 {
+      width: 100px; height: 100px;
+      background: rgba(255, 217, 61, 0.18);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      bottom: 20%; left: 10%;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .particle:nth-child(1) { top: 15%; left: 25%; }
+    .particle:nth-child(2) { top: 35%; left: 80%; width: 3px; height: 3px; background: var(--coral); }
+    .particle:nth-child(3) { top: 70%; left: 45%; }
+    .particle:nth-child(4) { top: 25%; left: 65%; width: 5px; height: 5px; background: var(--lavender); }
+    .particle:nth-child(5) { top: 80%; left: 15%; width: 3px; height: 3px; }
+    .particle:nth-child(6) { top: 50%; left: 90%; background: var(--coral); }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 950px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 2px solid rgba(255, 217, 61, 0.4);
+      padding: 5px 24px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      opacity: 0;
+      letter-spacing: 3px;
+    }
+
+    .hero-title {
+      color: var(--white);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      perspective: 600px;
+    }
+
+    .hero-title .word {
+      display: inline-block;
+      opacity: 0;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      font-weight: 500;
+      color: rgba(255, 248, 231, 0.85);
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .hero-speakers {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      font-weight: 600;
+      color: rgba(255, 248, 231, 0.75);
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .hero-speakers .divider {
+      color: var(--coral);
+      font-size: 1.3rem;
+    }
+
+    .hero-speakers .speaker-name {
+      padding: 4px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-quote-box {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 18px 30px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      font-family: var(--font-quote);
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
+      color: rgba(255, 248, 231, 0.9);
+      line-height: 2;
+      opacity: 0;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      text-align: center;
+      opacity: 0;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      margin: 0 auto;
+      border-top: 2px solid rgba(255,255,255,0.5);
+      border-left: 2px solid rgba(255,255,255,0.5);
+      transform: rotate(-45deg);
+    }
+
+    /* ============================================
+       SECTION 1 — THE CHALLENGE
+    ============================================ */
+    .challenge-section {
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    .challenge-section .section-tag {
+      background: rgba(255, 107, 107, 0.12);
+      color: var(--coral-dark);
+    }
+
+    .challenge-section h2 { color: var(--teal-dark); }
+
+    .stat-mega {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      margin: 20px 0 12px;
+    }
+
+    .stat-mega .counter {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 11vw, 9rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-mega .percent {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--coral);
+    }
+
+    .stat-desc {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: var(--charcoal);
+      max-width: 650px;
+      margin: 0 auto 8px;
+      line-height: 1.8;
+    }
+
+    .takeaway {
+      margin-top: 24px;
+      padding: 16px 28px;
+      background: linear-gradient(135deg, rgba(13, 115, 119, 0.08), rgba(10, 61, 98, 0.08));
+      border-radius: 14px;
+      border-right: 4px solid var(--teal);
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+      font-weight: 700;
+      color: var(--teal-dark);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================
+       SECTION 2 — ACTIVE LEARNING
+    ============================================ */
+    .active-learning-section {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      color: var(--text-light);
+    }
+
+    .active-learning-section .section-tag {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--gold);
+    }
+
+    .active-learning-section h2 { color: var(--white); }
+    .active-learning-section p { color: rgba(255, 248, 231, 0.9); }
+
+    .al-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      text-align: right;
+    }
+
+    .al-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .al-image-wrapper {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4/3;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+    }
+
+    .al-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .al-accent-circle {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 217, 61, 0.2);
+      border-radius: 50%;
+      bottom: -16px;
+      left: -16px;
+      z-index: -1;
+    }
+
+    .active-learning-section .quote {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255, 248, 231, 0.95);
+      text-align: center;
+    }
+
+    .active-learning-section .quote::before { color: var(--gold); opacity: 0.3; }
+
+    /* ============================================
+       SECTION 3 — FIVE STAGES
+    ============================================ */
+    .stages-section {
+      background: var(--lavender-light);
+      color: var(--text-dark);
+    }
+
+    .stages-section .section-tag {
+      background: rgba(184, 169, 201, 0.25);
+      color: var(--navy);
+    }
+
+    .stages-section h2 { color: var(--navy); }
+
+    .stages-track {
+      display: flex;
+      gap: 16px;
+      margin: 30px 0 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stage-card {
+      flex: 0 0 auto;
+      width: 175px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+    }
+
+    .stage-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .stage-card:nth-child(1) .stage-number { background: var(--coral); }
+    .stage-card:nth-child(2) .stage-number { background: var(--gold-dark); }
+    .stage-card:nth-child(3) .stage-number { background: var(--teal); }
+    .stage-card:nth-child(4) .stage-number { background: var(--lavender); }
+    .stage-card:nth-child(5) .stage-number { background: var(--navy); }
+
+    .stage-card h3 { font-size: 1rem; color: var(--teal-dark); margin-bottom: 6px; }
+    .stage-card p { font-size: 0.82rem; color: #555; line-height: 1.6; }
+
+    .stages-section .quote {
+      background: rgba(27, 20, 100, 0.06);
+      color: var(--navy);
+    }
+
+    .stages-section .quote::before { color: var(--navy); }
+
+    /* ============================================
+       SECTION 4 — VERTICAL TIMELINE (CORE PRINCIPLES)
+    ============================================ */
+    .principles-section {
+      background: linear-gradient(135deg, #FFF0E0 0%, #FFE4E4 50%, #F0EBF8 100%);
+      color: var(--text-dark);
+    }
+    .principles-section .section-content { max-width: 980px; }
+
+    .principles-section .section-tag {
+      background: rgba(255, 107, 107, 0.12);
+      color: var(--coral-dark);
+    }
+
+    .principles-section h2 {
+      color: var(--teal-dark);
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      margin-bottom: 0.3em;
+    }
+
+    .principles-timeline {
+      position: relative;
+      max-width: 680px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+    }
+
+    .principles-timeline-line {
+      position: absolute;
+      right: 50%;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      transform: translateX(50%);
+    }
+
+    .principles-timeline-line-bg {
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.07);
+      border-radius: 2px;
+    }
+
+    .principles-timeline-line-fill {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(to bottom, var(--coral), var(--gold), var(--teal), var(--lavender));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      position: relative;
+      opacity: 0;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-item:nth-child(odd) {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .tl-item:nth-child(even) {
+      flex-direction: row;
+      text-align: left;
+    }
+
+    .tl-node {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 2;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      position: relative;
+      margin: 0 12px;
+      opacity: 0;
+    }
+
+    .tl-item:nth-child(1) .tl-node { background: var(--coral); }
+    .tl-item:nth-child(2) .tl-node { background: var(--gold); }
+    .tl-item:nth-child(3) .tl-node { background: var(--teal); color: white; }
+    .tl-item:nth-child(4) .tl-node { background: var(--lavender); }
+
+    .tl-card {
+      flex: 1;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+      max-width: 245px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+    }
+
+    .tl-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .tl-item:nth-child(odd) .tl-card::before { right: 0; border-radius: 0 4px 4px 0; }
+    .tl-item:nth-child(even) .tl-card::before { left: 0; border-radius: 4px 0 0 4px; }
+
+    .tl-item:nth-child(1) .tl-card::before { background: var(--coral); }
+    .tl-item:nth-child(2) .tl-card::before { background: var(--gold); }
+    .tl-item:nth-child(3) .tl-card::before { background: var(--teal); }
+    .tl-item:nth-child(4) .tl-card::before { background: var(--lavender); }
+
+    .tl-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    .tl-card h3 { color: var(--teal-dark); margin-bottom: 4px; font-size: 0.95rem; }
+    .tl-card p { font-size: 0.78rem; color: #555; line-height: 1.55; }
+
+    .principles-section .quote {
+      background: rgba(10, 61, 98, 0.06);
+      color: var(--teal-dark);
+      margin-top: 10px;
+      padding: 14px 22px;
+      font-size: clamp(0.98rem, 1.45vw, 1.32rem);
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       SECTION 5 — SPEAKER TRANSITION
+    ============================================ */
+    .transition-section {
+      background-image:
+        linear-gradient(135deg, rgba(10, 61, 98, 0.88), rgba(27, 20, 100, 0.82)),
+        url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--text-light);
+    }
+
+    .transition-section .section-content { max-width: 750px; }
+
+    .transition-title {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .transition-body {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: rgba(255, 248, 231, 0.9);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    .transition-quote {
+      font-family: var(--font-quote);
+      font-size: clamp(1.3rem, 2.4vw, 2.2rem);
+      color: var(--gold);
+      line-height: 2;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .transition-quote .quote-text-original { visibility: visible; }
+    .transition-quote.handwrite-pending .quote-text-original { visibility: visible; }
+    .transition-quote .handwrite-svg-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .transition-quote .handwrite-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+    .transition-handoff {
+      padding: 16px 26px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: rgba(255, 248, 231, 0.8);
+      line-height: 1.8;
+    }
+
+    .transition-handoff strong { color: var(--gold); }
+
+    /* ============================================
+       SECTION 6 — TEACHER IMPACT
+    ============================================ */
+    .teacher-section {
+      background: var(--sky);
+      color: var(--text-dark);
+    }
+
+    .teacher-section .section-tag {
+      background: rgba(13, 115, 119, 0.12);
+      color: var(--teal);
+    }
+
+    .teacher-section h2 { color: var(--teal-dark); }
+
+    .teacher-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      text-align: right;
+    }
+
+    .teacher-image-wrapper {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.12);
+    }
+
+    .teacher-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .teacher-stat-box {
+      margin-top: 20px;
+      padding: 16px 22px;
+      background: rgba(13, 115, 119, 0.06);
+      border-radius: 14px;
+      border-right: 4px solid var(--teal);
+    }
+
+    .teacher-stat-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--teal);
+    }
+
+    .teacher-stat-desc { font-size: 0.85rem; color: #555; margin-top: 2px; }
+
+    .teacher-section .quote {
+      background: rgba(13, 115, 119, 0.06);
+      color: var(--teal-dark);
+    }
+
+    /* ============================================
+       SECTION 7 — PROTECTING YOUTH
+    ============================================ */
+    .protection-section {
+      background: linear-gradient(135deg, var(--charcoal-dark), var(--charcoal));
+      color: var(--text-light);
+    }
+
+    .protection-section .section-tag {
+      background: rgba(255, 107, 107, 0.2);
+      color: var(--coral);
+    }
+
+    .protection-section h2 { color: var(--white); }
+    .protection-section > .section-content > p { color: rgba(255, 248, 231, 0.8); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 24px auto;
+      max-width: 820px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 22px 16px;
+      text-align: center;
+      transition: transform 0.4s ease, background 0.4s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .stat-card .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .stat-card:nth-child(1) .stat-value { color: var(--coral); }
+    .stat-card:nth-child(2) .stat-value { color: var(--gold); }
+    .stat-card:nth-child(3) .stat-value { color: var(--teal-light); }
+
+    .stat-card .stat-label { font-size: 0.78rem; color: rgba(255, 248, 231, 0.7); line-height: 1.6; }
+
+    .protection-section .quote {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255, 248, 231, 0.9);
+    }
+
+    .protection-section .quote::before { color: var(--coral); }
+    .protection-section .source { color: rgba(255, 248, 231, 0.45); }
+    .protection-section .stat-source { color: rgba(255, 248, 231, 0.35); }
+
+    /* ============================================
+       SECTION 8 — VALUES & GOALS
+    ============================================ */
+    .values-section {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+      color: var(--text-light);
+    }
+
+    .values-section .section-tag {
+      background: rgba(255, 217, 61, 0.2);
+      color: var(--gold);
+    }
+
+    .values-section h2 { color: var(--white); }
+    .values-section p { color: rgba(255, 248, 231, 0.9); }
+
+    .compass-container {
+      width: 170px;
+      height: 170px;
+      margin: 28px auto;
+      position: relative;
+    }
+
+    .compass-ring {
+      width: 100%;
+      height: 100%;
+      border: 3px solid rgba(255, 217, 61, 0.4);
+      border-radius: 50%;
+      position: relative;
+      animation: compassSpin 20s linear infinite;
+    }
+
+    .compass-ring::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      height: 70%;
+      border: 2px solid rgba(255, 217, 61, 0.2);
+      border-radius: 50%;
+    }
+
+    .compass-needle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 65px;
+      background: linear-gradient(to top, var(--coral), var(--gold));
+      transform: translate(-50%, -100%);
+      border-radius: 2px;
+      animation: needleWobble 4s ease-in-out infinite;
+    }
+
+    .compass-needle::after {
+      content: '';
+      position: absolute;
+      bottom: -65px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 65px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+    }
+
+    .compass-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(255, 217, 61, 0.5);
+      z-index: 2;
+    }
+
+    .compass-labels {
+      position: absolute;
+      inset: -26px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255, 217, 61, 0.7);
+    }
+
+    .compass-labels span { position: absolute; }
+    .compass-labels .cl-n { top: 0; left: 50%; transform: translateX(-50%); }
+    .compass-labels .cl-s { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .compass-labels .cl-e { right: 0; top: 50%; transform: translateY(-50%); }
+    .compass-labels .cl-w { left: 0; top: 50%; transform: translateY(-50%); }
+
+    .values-section .quote {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255, 248, 231, 0.95);
+    }
+
+    .values-section .quote::before { color: var(--gold); }
+
+    .values-boost {
+      margin-top: 20px;
+      padding: 14px 24px;
+      background: rgba(255, 217, 61, 0.1);
+      border-radius: 12px;
+      border-right: 4px solid var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(255, 248, 231, 0.85);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================
+       SECTION 9 — EVERY STUDENT IS UNIQUE
+    ============================================ */
+    .unique-section {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+      color: var(--text-dark);
+    }
+
+    .unique-section .section-tag {
+      background: rgba(255, 255, 255, 0.3);
+      color: var(--teal-dark);
+    }
+
+    .unique-section h2 {
+      color: var(--white);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .unique-section p { color: rgba(26, 37, 47, 0.9); }
+
+    .unique-stat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 24px auto;
+      padding: 22px 30px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      max-width: 600px;
+    }
+
+    .unique-stat-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .unique-stat-text {
+      font-size: 0.9rem;
+      color: var(--teal-dark);
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .unique-section .quote {
+      background: rgba(255,255,255,0.2);
+      color: var(--teal-dark);
+    }
+
+    .unique-section .quote::before { color: var(--teal-dark); }
+    .unique-section .source { color: rgba(26, 37, 47, 0.55); }
+
+    /* ============================================
+       SECTION 10 — DEVELOPMENTAL STAGES
+    ============================================ */
+    .stages-age-section {
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    .stages-age-section .section-tag {
+      background: rgba(27, 20, 100, 0.1);
+      color: var(--navy);
+    }
+
+    .stages-age-section h2 { color: var(--navy); }
+
+    .timeline {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: 30px auto 24px;
+      max-width: 750px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to left, var(--coral), var(--gold), var(--teal), var(--navy));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 8px;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin: 20px auto 14px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 4px var(--cream);
+    }
+
+    .timeline-item:nth-child(1) .timeline-dot { background: var(--coral); }
+    .timeline-item:nth-child(2) .timeline-dot { background: var(--gold); }
+    .timeline-item:nth-child(3) .timeline-dot { background: var(--teal); }
+    .timeline-item:nth-child(4) .timeline-dot { background: var(--navy); }
+
+    .timeline-label {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc { font-size: 0.75rem; color: #666; line-height: 1.5; }
+
+    .age-stat-box {
+      margin: 0 auto 20px;
+      padding: 18px 28px;
+      background: linear-gradient(135deg, rgba(27, 20, 100, 0.06), rgba(255, 107, 107, 0.06));
+      border-radius: 14px;
+      max-width: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .age-stat-big {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--coral);
+      line-height: 1;
+    }
+
+    .age-stat-text { font-size: 0.88rem; color: var(--charcoal); text-align: right; line-height: 1.7; }
+
+    .stages-age-section .quote {
+      background: rgba(27, 20, 100, 0.05);
+      color: var(--navy);
+    }
+
+    /* ============================================
+       SECTION 11 — GRAND FINALE
+    ============================================ */
+    .finale-section {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--navy) 30%, var(--teal) 60%, var(--coral-dark) 100%);
+      color: var(--text-light);
+      position: relative;
+    }
+
+    .finale-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 217, 61, 0.08) 0%, transparent 60%);
+    }
+
+    .finale-section .section-tag {
+      background: rgba(255, 217, 61, 0.2);
+      color: var(--gold);
+    }
+
+    .finale-section h2 {
+      color: var(--white);
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .finale-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .finale-pill {
+      padding: 8px 22px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255, 248, 231, 0.9);
+      transition: all 0.4s ease;
+    }
+
+    .finale-pill:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .finale-message {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: rgba(255, 248, 231, 0.85);
+      max-width: 750px;
+      margin: 0 auto 24px;
+      line-height: 1.9;
+    }
+
+    .finale-quote {
+      font-family: var(--font-quote);
+      font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+      color: var(--gold);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      line-height: 2;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .finale-quote .quote-text-original { visibility: visible; }
+    .finale-quote.handwrite-pending .quote-text-original { visibility: visible; }
+    .finale-quote .handwrite-svg-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .finale-quote .handwrite-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+    .finale-speakers {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+
+    .finale-speaker {
+      text-align: center;
+      padding: 14px 30px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+    }
+
+    .finale-speaker-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .finale-speaker-role { font-size: 0.78rem; color: rgba(255, 248, 231, 0.55); }
+
+    .finale-sources {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .finale-sources h4 {
+      font-size: 0.75rem;
+      color: rgba(255, 248, 231, 0.45);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .finale-sources li {
+      font-size: 0.68rem;
+      color: rgba(255, 248, 231, 0.35);
+      margin-bottom: 4px;
+      list-style: none;
+      line-height: 1.5;
+    }
+
+    .finale-shapes {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .finale-shapes .shape { opacity: 0.12; }
+
+    /* ============================================
+       KEYFRAMES (only non-GSAP ones)
+    ============================================ */
+    @keyframes compassSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes needleWobble {
+      0%, 100% { transform: translate(-50%, -100%) rotate(0deg); }
+      25% { transform: translate(-50%, -100%) rotate(8deg); }
+      75% { transform: translate(-50%, -100%) rotate(-8deg); }
+    }
+
+    @media (max-height: 780px) and (min-width: 901px) {
+      #section-4 {
+        overflow-y: auto;
+      }
+      #section-4::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+      }
+      .principles-section {
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+      .principles-section .section-tag {
+        margin-bottom: 8px;
+      }
+      .principles-section h2 {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        margin-bottom: 0.2em;
+      }
+      .principles-timeline {
+        margin-top: 10px;
+      }
+      .tl-item {
+        margin-bottom: 10px;
+      }
+      .tl-card {
+        padding: 12px 14px;
+      }
+      .principles-section .quote {
+        margin-top: 8px;
+        padding: 10px 16px;
+        font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+        line-height: 1.5;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .slides-wrapper { scroll-behavior: auto; }
+      .reveal,
+      .reveal-right,
+      .reveal-left,
+      .reveal-scale,
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .compass-ring,
+      .compass-needle {
+        animation: none !important;
+      }
+      .section-content {
+        transition: none !important;
+      }
+      .section:not(.is-current) .section-content {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 900px) {
+      .slides-wrapper {
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .section {
+        min-width: 100%;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        padding: clamp(28px, 6vw, 34px) 16px 84px;
+      }
+
+      .section-content { max-width: 100%; }
+
+      .al-layout,
+      .teacher-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .al-visual { order: -1; }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+      }
+
+      .stages-track {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stage-card { width: 80%; max-width: 280px; }
+
+      .timeline {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .timeline::before {
+        top: 0; bottom: 0; right: 50%; left: auto;
+        width: 3px; height: 100%;
+      }
+
+      .finale-speakers {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .unique-stat { flex-direction: column; text-align: center; }
+      .unique-stat-text { text-align: center; }
+      .age-stat-box { flex-direction: column; text-align: center; }
+      .age-stat-text { text-align: center; }
+
+      /* Mobile stepper: horizontal bottom rail */
+      .vertical-stepper {
+        left: 50%;
+        top: auto;
+        bottom: 10px;
+        transform: translateX(-50%);
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(14, 22, 34, 0.45);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.12);
+        max-width: calc(100vw - 24px);
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .vertical-stepper::-webkit-scrollbar { display: none; }
+      .stepper-track {
+        flex-direction: row;
+        gap: 6px;
+        min-width: max-content;
+      }
+      .stepper-line,
+      .stepper-progress {
+        display: none;
+      }
+      .stepper-dot {
+        width: 18px;
+        height: 18px;
+        font-size: 0;
+        margin: 0;
+        border-width: 1.5px;
+      }
+      .stepper-dot.active { transform: scale(1.15); }
+      .stepper-dot::before { display: none; }
+
+      .slide-number {
+        top: 12px;
+        left: 14px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.68rem;
+      }
+
+      .scroll-indicator { bottom: 24px; }
+
+      /* Principles timeline on mobile */
+      .principles-timeline { padding: 0 10px; }
+      .tl-item, .tl-item:nth-child(odd), .tl-item:nth-child(even) {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+      .principles-timeline-line { right: 22px; transform: none; }
+      .tl-card { max-width: 100%; }
+      .tl-node { width: 38px; height: 38px; font-size: 1.1rem; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 22px 14px 88px; }
+      .hero-title { font-size: clamp(2.1rem, 12vw, 3rem); }
+      .hero-quote-box { padding: 14px 16px; border-radius: 12px; }
+      .hero-speakers { flex-direction: column; gap: 6px; }
+      .hero-speakers .divider { display: none; }
+    }
+
+    /* ============================================
+       MAX HEIGHT OVERFLOW FIX
+    ============================================ */
+    @media (max-height: 700px) {
+      h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+      .quote { font-size: clamp(1rem, 1.6vw, 1.4rem); padding: 16px 24px; margin-top: 16px; }
+      .section-tag { margin-bottom: 8px; padding: 4px 16px; }
+      .stats-grid { margin: 16px auto; gap: 12px; }
+      .stat-card { padding: 16px 12px; }
+      .stat-card .stat-value { font-size: 2rem; }
+      .stages-track { margin: 16px 0; gap: 10px; }
+      .stage-card { padding: 16px 12px; }
+      .principles-timeline { margin-top: 16px; }
+      .tl-item { margin-bottom: 14px; }
+      .tl-card { padding: 14px 16px; }
+      .timeline { margin: 20px auto 16px; }
+      .compass-container { width: 130px; height: 130px; margin: 16px auto; }
+      .finale-pillars { margin: 14px 0; gap: 8px; }
+      .finale-message { margin-bottom: 16px; }
+      .finale-speakers { margin-bottom: 16px; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- VERTICAL STEPPER — LEFT SIDE -->
+  <nav class="vertical-stepper" id="verticalStepper" aria-label="Slide navigation">
+    <div class="stepper-track">
+      <div class="stepper-line"></div>
+      <div class="stepper-progress" id="stepperProgress"></div>
+      <button type="button" class="stepper-dot active" data-index="0" data-label="البداية" aria-label="البداية" aria-controls="section-0">00</button>
+      <button type="button" class="stepper-dot" data-index="1" data-label="التحدي" aria-label="التحدي" aria-controls="section-1">01</button>
+      <button type="button" class="stepper-dot" data-index="2" data-label="التعلّم النشط" aria-label="التعلّم النشط" aria-controls="section-2">02</button>
+      <button type="button" class="stepper-dot" data-index="3" data-label="خمس مراحل" aria-label="خمس مراحل" aria-controls="section-3">03</button>
+      <button type="button" class="stepper-dot" data-index="4" data-label="المرتكزات" aria-label="المرتكزات" aria-controls="section-4">04</button>
+      <button type="button" class="stepper-dot" data-index="5" data-label="انتقال" aria-label="انتقال" aria-controls="section-5">05</button>
+      <button type="button" class="stepper-dot" data-index="6" data-label="أثر المعلم" aria-label="أثر المعلم" aria-controls="section-6">06</button>
+      <button type="button" class="stepper-dot" data-index="7" data-label="الحماية" aria-label="الحماية" aria-controls="section-7">07</button>
+      <button type="button" class="stepper-dot" data-index="8" data-label="القيم" aria-label="القيم" aria-controls="section-8">08</button>
+      <button type="button" class="stepper-dot" data-index="9" data-label="التفرد" aria-label="التفرد" aria-controls="section-9">09</button>
+      <button type="button" class="stepper-dot" data-index="10" data-label="المراحل" aria-label="المراحل" aria-controls="section-10">10</button>
+      <button type="button" class="stepper-dot" data-index="11" data-label="الختام" aria-label="الختام" aria-controls="section-11">11</button>
+    </div>
+  </nav>
+
+
+  <!-- ============================================
+       HORIZONTAL SLIDES WRAPPER
+  ============================================ -->
+  <div class="slides-wrapper" id="slidesWrapper">
+
+
+    <!-- SECTION 0 — HERO -->
+    <section class="section hero-section" id="section-0">
+      <div class="hero-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+        <div class="shape shape-6"></div>
+      </div>
+      <div class="hero-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">برنامج تدريبي تربوي</div>
+        <h1 class="hero-title" id="heroTitle">صانعو الأحلام</h1>
+        <p class="hero-subtitle">من التلقين إلى بناء الإنسان</p>
+        <div class="hero-speakers">
+          <span class="speaker-name">سلمى أحمد</span>
+          <span class="divider">&#10022;</span>
+          <span class="speaker-name">حنان الأباصيري</span>
+        </div>
+        <div class="hero-quote-box">
+          &#171;المعلم الحقيقي لا يشرح درسًا فقط، بل يوقظ في الطالب صورة أفضل لنفسه&#187;
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>&larr; للتنقل</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 1 — THE CHALLENGE -->
+    <section class="section challenge-section" id="section-1">
+      <span class="slide-number light-slide-num">01</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">التحدي العالمي</div>
+        <h2 class="reveal stagger-2">أزمة التعلّم الصامتة</h2>
+        <div class="stat-mega reveal stagger-3">
+          <span class="counter" data-target="70">0</span>
+          <span class="percent">%</span>
+        </div>
+        <p class="stat-desc reveal stagger-4">
+          من الأطفال بعمر 10 سنوات في البلدان منخفضة ومتوسطة الدخل<br>
+          لا يستطيعون قراءة نص بسيط وفهمه
+        </p>
+        <div class="stat-source reveal stagger-4">البنك الدولي بالتعاون مع اليونسكو واليونيسف، 2022</div>
+        <div class="takeaway reveal stagger-5">
+          التحدي الحقيقي ليس مجرد الالتحاق بالمدرسة، بل جودة التعلّم داخلها.<br>
+          ولهذا كان لا بد أن نعيد التفكير في طريقة التعلّم نفسها.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 2 — ACTIVE LEARNING -->
+    <section class="section active-learning-section" id="section-2">
+      <span class="slide-number dark-slide-num">02</span>
+      <div class="section-content">
+        <div class="al-layout">
+          <div class="al-text">
+            <div class="section-tag reveal stagger-1">المنهجية</div>
+            <h2 class="reveal stagger-2">التعلّم النشط:<br>الطالب في مركز الحدث</h2>
+            <p class="reveal stagger-3" style="margin-bottom: 16px;">
+              لكي نترجم هذه الرؤية إلى واقع، اعتمدنا استراتيجية التعلم النشط التي تضع الطالب في مركز الحدث، وتجعل التعلّم عملية حيّة قائمة على الفهم والتجربة والمشاركة، لا على التلقي السلبي فقط.
+            </p>
+            <div class="quote reveal stagger-4">
+              &#171;حين يشارك الطالب في بناء المعرفة، تصبح المعلومة جزءًا من شخصيته لا مجرد سطر في كراسة&#187;
+            </div>
+          </div>
+          <div class="al-visual reveal-left stagger-3">
+            <div class="al-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80" alt="طلاب يتعلمون" loading="lazy">
+            </div>
+            <div class="al-accent-circle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 3 — FIVE STAGES -->
+    <section class="section stages-section" id="section-3">
+      <span class="slide-number light-slide-num">03</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">خطوات التنفيذ</div>
+        <h2 class="reveal stagger-2">خمس مراحل تصنع التعلّم العميق</h2>
+        <div class="stages-track">
+          <div class="stage-card reveal-card stagger-3">
+            <div class="stage-number">١</div>
+            <h3>الاستعداد</h3>
+            <p>تهيئة ذهن الطالب وتشويقه لاستقبال المعلومة</p>
+          </div>
+          <div class="stage-card reveal-card stagger-4">
+            <div class="stage-number">٢</div>
+            <h3>الاستكشاف</h3>
+            <p>منح المساحة ليتعلم ذاتيًا ويكتشف الحقائق بنفسه</p>
+          </div>
+          <div class="stage-card reveal-card stagger-5">
+            <div class="stage-number">٣</div>
+            <h3>الاكتشاف</h3>
+            <p>استنباط الروابط والمعاني العميقة للمادة</p>
+          </div>
+          <div class="stage-card reveal-card stagger-6">
+            <div class="stage-number">٤</div>
+            <h3>المشاركة</h3>
+            <p>بيئة تعاونية يتبادل فيها الطالب ما تعلّمه مع أقرانه</p>
+          </div>
+          <div class="stage-card reveal-card stagger-7">
+            <div class="stage-number">٥</div>
+            <h3>التطبيق</h3>
+            <p>نقل ما تعلّمه من الكراسة إلى حياته العملية</p>
+          </div>
+        </div>
+        <div class="quote reveal stagger-8">
+          &#171;نجاح التعلّم لا يُقاس بما حفظه الطالب اليوم، بل بما استطاع أن يطبقه غدًا&#187;
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 4 — CORE PRINCIPLES (VERTICAL TIMELINE) -->
+    <section class="section principles-section" id="section-4">
+      <span class="slide-number light-slide-num">04</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">المرتكزات التربوية</div>
+        <h2 class="reveal stagger-2">أربعة أركان تضمن نجاح التجربة</h2>
+
+        <div class="principles-timeline" id="principlesTimeline">
+          <div class="principles-timeline-line">
+            <div class="principles-timeline-line-bg"></div>
+            <div class="principles-timeline-line-fill" id="principlesLineFill"></div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node">🤝</div>
+            <div class="tl-card">
+              <h3>الإدارة التشاركية</h3>
+              <p>إشراك الطلاب في وضع القواعد الصفية لتعزيز الانضباط الذاتي وتحقيق أهداف التعلّم الفعّال بعيدًا عن السلطوية</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node">🚀</div>
+            <div class="tl-card">
+              <h3>تحفيز الدافعية</h3>
+              <p>ربط المادة الدراسية بأحلام الطالب وطموحاته لأنه المحرك الأقوى للإقبال على التعلّم</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node">💎</div>
+            <div class="tl-card">
+              <h3>بناء الاستحقاق الذاتي</h3>
+              <p>تربية جيل يؤمن أن قيمته نابعة من جوهره وجهده، لا من الدرجات فقط</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node">🔄</div>
+            <div class="tl-card">
+              <h3>إعادة تعريف الفشل</h3>
+              <p>التأكيد على أن الخسارة في تجربة ما ليست نهاية، بل فرصة تعلّم تمهّد للنجاح القادم</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote reveal stagger-7">
+          &#171;عندما نغيّر نظرة الطالب إلى الفشل، نغيّر طريقته في مواجهة الحياة&#187;
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 5 — SPEAKER TRANSITION (ANIMATED HANDOFF) -->
+    <section class="section transition-section" id="section-5">
+      <span class="slide-number dark-slide-num">05</span>
+      <div class="section-content">
+        <h2 class="transition-title reveal stagger-1">رسالتنا أكبر من النتائج الأكاديمية</h2>
+        <p class="transition-body reveal stagger-2">
+          نحن نسعى لتحويل المدرسة إلى منارة تساعد كل طالب على إيجاد بوصلته الخاصة. فنحن في الحقيقة لا ندرّس موادًا علمية فحسب، بل نصنع عقولًا وأشخاصًا سيكون لهم دور قيادي ومؤثر في مستقبل هذا المجتمع.
+        </p>
+        <div class="transition-quote reveal stagger-3">
+          &#171;المدرسة الناجحة لا تخرّج حافظين فقط، بل تخرّج أصحاب أثر&#187;
+        </div>
+        <div class="transition-handoff reveal-card stagger-4">
+          والآن ننتقل إلى أثر هذا الدور التربوي في حياة الطلاب من زوايا أكثر قربًا من واقعهم اليومي مع <strong>حنان الأباصيري</strong>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 6 — TEACHER IMPACT -->
+    <section class="section teacher-section" id="section-6">
+      <span class="slide-number light-slide-num">06</span>
+      <div class="section-content">
+        <div class="teacher-layout">
+          <div class="teacher-text">
+            <div class="section-tag reveal stagger-1">أثر المعلم</div>
+            <h2 class="reveal stagger-2">كلمة واحدة<br>قد تغيّر مستقبلًا</h2>
+            <p class="reveal stagger-3" style="margin-bottom: 14px;">
+              دور المعلم لا يقتصر على نقل المعرفة فقط، بل يمتد إلى التأثير في وجدان الطالب وشخصيته. أحيانًا يكون موقف بسيط، أو كلمة تشجيع، أو لحظة احتواء، سببًا مباشرًا في تغيير نظرة الطالب لنفسه ولمستقبله.
+            </p>
+            <div class="quote reveal stagger-4">
+              &#171;قد ينسى الطالب كثيرًا مما قيل له، لكنه لا ينسى أبدًا كيف جعله معلمه يشعر&#187;
+            </div>
+            <div class="teacher-stat-box reveal stagger-5">
+              <div class="teacher-stat-number"><span class="counter" data-target="70">0</span>%</div>
+              <div class="teacher-stat-desc">
+                من الأطفال بعمر 10 سنوات لا يقرؤون نصًا بسيطًا بفهم — دور المعلم في بناء المهارات الأساسية ما زال حاسمًا
+              </div>
+              <div class="stat-source">البنك الدولي، 2022</div>
+            </div>
+          </div>
+          <div class="teacher-visual reveal-left stagger-3">
+            <div class="teacher-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="تعليم" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 7 — PROTECTING YOUTH -->
+    <section class="section protection-section" id="section-7">
+      <span class="slide-number dark-slide-num">07</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">حماية العقول</div>
+        <h2 class="reveal stagger-2">عندما يتعرض الطفل لخطر الإدمان</h2>
+        <p class="reveal stagger-3" style="max-width: 700px; margin: 0 auto 6px; text-align: center; font-size: clamp(0.85rem, 1.2vw, 1.05rem);">
+          التعرض للمخدرات في سن مبكرة قد يحوّل الطفل من حالة طبيعية إلى شخصية مضطربة فاقدة للسيطرة على سلوكها
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal-card stagger-4">
+            <div class="stat-value"><span class="counter" data-target="22">0</span>%</div>
+            <div class="stat-label">نسبة استخدام الكحول بين 15–19 عامًا عالميًا</div>
+            <div class="stat-source">منظمة الصحة العالمية، 2019</div>
+          </div>
+          <div class="stat-card reveal-card stagger-5">
+            <div class="stat-value"><span class="counter" data-target="5.5" data-decimals="1">0</span>%</div>
+            <div class="stat-label">انتشار القنّب بين المراهقين — أعلى من البالغين</div>
+            <div class="stat-source">منظمة الصحة العالمية، 2022</div>
+          </div>
+          <div class="stat-card reveal-card stagger-6">
+            <div class="stat-value"><span class="counter" data-target="67">0</span>%</div>
+            <div class="stat-label">من طلاب الثاني عشر امتنعوا عن المواد المخدرة</div>
+            <div class="stat-source">المعاهد الوطنية للصحة NIH، 2024</div>
+          </div>
+        </div>
+
+        <div class="quote reveal stagger-7">
+          &#171;كلما تأخر الخطر في الوصول إلى الطفل، زادت فرصة العقل أن ينمو بأمان&#187;
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 8 — VALUES & GOALS -->
+    <section class="section values-section" id="section-8">
+      <span class="slide-number dark-slide-num">08</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">القيم والأهداف</div>
+        <h2 class="reveal stagger-2">البوصلة التي توجه السلوك</h2>
+        <p class="reveal stagger-3" style="max-width: 650px; margin: 0 auto 6px; text-align: center;">
+          عندما نساعد الطالب على اكتشاف قيمه وصياغة أهدافه، فإننا نبني لديه القدرة على اتخاذ القرار ومقاومة الانحراف.
+        </p>
+        <div class="compass-container reveal-scale stagger-4">
+          <div class="compass-ring">
+            <div class="compass-needle"></div>
+            <div class="compass-center"></div>
+          </div>
+          <div class="compass-labels">
+            <span class="cl-n">قيم</span>
+            <span class="cl-s">أمان</span>
+            <span class="cl-e">هدف</span>
+            <span class="cl-w">وعي</span>
+          </div>
+        </div>
+        <div class="quote reveal stagger-5">
+          &#171;من يعرف لماذا يسير، يصبح أقدر على اختيار الطريق الصحيح&#187;
+        </div>
+        <div class="values-boost reveal stagger-6">
+          ربط التعلّم بالمعنى الشخصي للطالب يحوّل الدراسة من واجب ثقيل إلى رسالة واضحة
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 9 — EVERY STUDENT IS UNIQUE -->
+    <section class="section unique-section" id="section-9">
+      <span class="slide-number light-slide-num">09</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">الفروق الفردية</div>
+        <h2 class="reveal stagger-2">كل طالب نسخة فريدة</h2>
+        <p class="reveal stagger-3" style="max-width: 700px; margin: 0 auto;">
+          العدالة التربوية لا تعني أن نعامل الطلاب بالطريقة نفسها، بل أن نعطي كل طالب ما يناسبه لينجح.
+        </p>
+        <div class="unique-stat reveal stagger-4">
+          <div class="unique-stat-number">1 من 7</div>
+          <div class="unique-stat-text">
+            من المراهقين (10–19 سنة) يمر باضطراب نفسي — الفروق ليست أكاديمية فقط بل انفعالية ونفسية
+          </div>
+        </div>
+        <div class="stat-source reveal stagger-4" style="text-align: center; color: rgba(26,37,47,0.5);">منظمة الصحة العالمية، 2025</div>
+        <div class="quote reveal stagger-5">
+          &#171;الإنصاف في التعليم ليس أن نعطي الجميع الشيء نفسه، بل أن نعطي كل واحد ما يحتاجه لينمو&#187;
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 10 — DEVELOPMENTAL STAGES -->
+    <section class="section stages-age-section" id="section-10">
+      <span class="slide-number light-slide-num">10</span>
+      <div class="section-content">
+        <div class="section-tag reveal stagger-1">مراحل النمو</div>
+        <h2 class="reveal stagger-2">لماذا يتغيّر الطفل؟</h2>
+        <p class="reveal stagger-3" style="max-width: 650px; margin: 0 auto 6px; text-align: center;">
+          فهم المرحلة العمرية يساعد المعلم على تفسير السلوك واختيار أسلوب التوجيه المناسب.
+        </p>
+
+        <div class="timeline reveal stagger-4">
+          <div class="timeline-item">
+            <div class="timeline-label">الطفولة المبكرة</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-desc">تأثر سريع وانفعال مباشر</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">الطفولة المتأخرة</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-desc">بداية الوعي الاجتماعي</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">المراهقة</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-desc">تعقد المشاعر والبحث عن الهوية</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">الشباب</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-desc">نضج انفعالي واستقلالية</div>
+          </div>
+        </div>
+
+        <div class="age-stat-box reveal stagger-5">
+          <div class="age-stat-big"><span class="counter" data-target="50">0</span>%</div>
+          <div class="age-stat-text">
+            من مشكلات الصحة النفسية تبدأ قبل سن 18 — مما يبرز أهمية التدخل التربوي المبكر
+          </div>
+        </div>
+        <div class="stat-source reveal stagger-5" style="text-align: center;">منظمة الصحة العالمية / اليونيسف، 2024</div>
+
+        <div class="quote reveal stagger-6">
+          &#171;ليس كل سلوك خاطئ دليل سوء تربية؛ أحيانًا يكون تعبيرًا عن مرحلة عمرية تحتاج فهمًا&#187;
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 11 — GRAND FINALE -->
+    <section class="section finale-section" id="section-11">
+      <div class="finale-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+      </div>
+      <div class="section-content" style="position: relative; z-index: 3;">
+        <div class="section-tag reveal stagger-1">الخلاصة</div>
+        <h2 class="reveal stagger-2">من التعليم إلى صناعة الأثر</h2>
+
+        <div class="finale-pillars reveal stagger-3">
+          <span class="finale-pill">الرؤية الصحيحة</span>
+          <span class="finale-pill">التعلّم النشط</span>
+          <span class="finale-pill">فهم الفروق الفردية</span>
+          <span class="finale-pill">الوعي بالمؤثرات</span>
+          <span class="finale-pill">مراحل النمو</span>
+        </div>
+
+        <p class="finale-message reveal stagger-4">
+          حين نجمع بين هذه الركائز، لا نحسّن التحصيل الدراسي فقط، بل نصنع بيئة تعليمية أكثر إنسانية ووعيًا وأثرًا.
+        </p>
+
+        <div class="finale-quote reveal stagger-5">
+          &#171;حين نؤمن بالطالب قبل أن ينجز، نمنحه أول خطوة حقيقية نحو الإنجاز&#187;
+        </div>
+
+        <div class="finale-speakers reveal stagger-6">
+          <div class="finale-speaker">
+            <div class="finale-speaker-name">سلمى أحمد</div>
+            <div class="finale-speaker-role">معلمة لغة عربية</div>
+          </div>
+          <div class="finale-speaker">
+            <div class="finale-speaker-name">حنان الأباصيري</div>
+            <div class="finale-speaker-role">معلمة لغة عربية</div>
+          </div>
+        </div>
+
+        <div class="finale-sources reveal stagger-7">
+          <h4>المصادر</h4>
+          <ul>
+            <li>١) البنك الدولي — The State of Global Learning Poverty, 2022</li>
+            <li>٢) NIH — Monitoring the Future, 2024</li>
+            <li>٣) WHO — Mental health of adolescents, 2025</li>
+            <li>٤) WHO + UNICEF — Child and youth mental health, 2024</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+  </div><!-- end .slides-wrapper -->
+
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const wrapper = document.getElementById('slidesWrapper');
+      const sections = document.querySelectorAll('.section');
+      const stepperDots = document.querySelectorAll('.stepper-dot');
+      const stepperProgress = document.getElementById('stepperProgress');
+      const progressBar = document.getElementById('progressBar');
+      let currentSection = 0;
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
+
+      function goToSection(index, behavior) {
+        var safeIndex = Math.max(0, Math.min(index, sections.length - 1));
+        var isMobile = mobileQuery.matches;
+        sections[safeIndex].scrollIntoView({
+          behavior: behavior || 'smooth',
+          inline: isMobile ? 'nearest' : 'start',
+          block: isMobile ? 'start' : 'nearest'
+        });
+      }
+
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', function() {
+          goToSection(currentSection, 'auto');
+        });
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(function() {
+          goToSection(currentSection, 'auto');
+        });
+      }
+
+      // ============================================
+      // GSAP HERO ENTRANCE — CINEMATIC
+      // ============================================
+      function initHeroAnimation() {
+        const heroTitle = document.getElementById('heroTitle');
+        if (heroTitle) {
+          const text = heroTitle.textContent.trim();
+          const words = text.split(/\s+/);
+          heroTitle.innerHTML = words.map(word =>
+            '<span class="word">' + word + '</span>'
+          ).join(' ');
+        }
+
+        const tl = gsap.timeline({ delay: 0.4 });
+
+        // 1. Background shapes scale in with elastic ease
+        tl.fromTo('.hero-shapes .shape',
+          { scale: 0.2, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.2, ease: 'elastic.out(1, 0.5)', stagger: 0.12 }
+        );
+
+        // 2. Particles fade in randomly
+        tl.fromTo('.particle',
+          { opacity: 0, scale: 0 },
+          { opacity: 0.8, scale: 1, duration: 0.6, stagger: { each: 0.08, from: 'random' } },
+          '-=0.7'
+        );
+
+        // Continuous float for shapes
+        tl.call(function() {
+          gsap.to('.hero-shapes .shape', {
+            y: 'random(-18, 18)',
+            x: 'random(-12, 12)',
+            rotation: 'random(-4, 4)',
+            duration: 'random(6, 12)',
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            stagger: { each: 0.4, from: 'random' }
+          });
+        });
+
+        // 3. Badge slides down with bounce
+        tl.fromTo('.hero-badge',
+          { y: -50, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.7)' },
+          '-=0.5'
+        );
+
+        // 4. Title words cascade with 3D depth
+        tl.fromTo('.hero-title .word',
+          { y: 70, opacity: 0, rotateX: 45, transformOrigin: '50% 100%' },
+          { y: 0, opacity: 1, rotateX: 0, duration: 0.8, ease: 'back.out(1.4)', stagger: 0.15 },
+          '-=0.3'
+        );
+
+        // 5. Subtitle fades up
+        tl.fromTo('.hero-subtitle',
+          { y: 35, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
+          '-=0.35'
+        );
+
+        // 6. Speakers slide in
+        tl.fromTo('.hero-speakers',
+          { y: 25, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
+          '-=0.25'
+        );
+
+        // 7. Quote box: scale + blur to sharp
+        tl.fromTo('.hero-quote-box',
+          { scale: 0.82, opacity: 0, filter: 'blur(10px)' },
+          { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' },
+          '-=0.2'
+        );
+
+        // 8. Scroll indicator
+        tl.fromTo('.scroll-indicator',
+          { y: 25, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
+          '-=0.15'
+        );
+
+        // Continuous scroll arrow bounce
+        tl.call(function() {
+          gsap.to('.scroll-arrow', {
+            x: -10,
+            duration: 1,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true
+          });
+        });
+
+        // Continuous particle pulse
+        tl.call(function() {
+          gsap.to('.particle', {
+            opacity: 'random(0.15, 0.85)',
+            scale: 'random(0.6, 1.6)',
+            duration: 'random(2, 5)',
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            stagger: { each: 0.25, from: 'random' }
+          });
+        });
+      }
+
+      initHeroAnimation();
+
+
+      // ============================================
+      // INTERSECTION OBSERVER — REVEAL
+      // ============================================
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        root: wrapper,
+        threshold: 0.15,
+        rootMargin: '0px 0px 0px -50px'
+      });
+
+      document.querySelectorAll('.reveal, .reveal-right, .reveal-left, .reveal-scale, .reveal-card').forEach(function(el) {
+        revealObserver.observe(el);
+      });
+
+
+      // ============================================
+      // QUOTE HANDWRITING REVEAL - ROBUST WORD STAGGER
+      // ============================================
+      (function initHandwriting() {
+        var quoteSelector = '.quote, .transition-quote, .finale-quote';
+        var allQuotes = document.querySelectorAll(quoteSelector);
+
+        function setupHandwriting(el) {
+          if (el.dataset.hwPrepared) return;
+
+          var rawText = el.textContent.replace(/\s+/g, ' ').trim();
+          if (!rawText) return;
+
+          var words = rawText.split(' ');
+          var textSpan = document.createElement('span');
+          textSpan.className = 'quote-text-original';
+
+          words.forEach(function(word, i) {
+            var wordSpan = document.createElement('span');
+            wordSpan.className = 'hw-word';
+            wordSpan.textContent = word;
+            textSpan.appendChild(wordSpan);
+            if (i < words.length - 1) {
+              textSpan.appendChild(document.createTextNode(' '));
+            }
+          });
+
+          el.textContent = '';
+          el.appendChild(textSpan);
+          el.dataset.hwPrepared = 'true';
+        }
+
+        function animateHandwriting(el) {
+          var words = el.querySelectorAll('.hw-word');
+          if (!words.length) return;
+
+          gsap.fromTo(words,
+            { opacity: 0, y: 8, filter: 'blur(3px)' },
+            {
+              opacity: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              duration: 0.42,
+              ease: 'power2.out',
+              stagger: 0.06
+            }
+          );
+        }
+
+        allQuotes.forEach(function(el) {
+          setupHandwriting(el);
+        });
+
+        var hwObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting && !entry.target.dataset.hwRevealed) {
+              entry.target.dataset.hwRevealed = 'true';
+              animateHandwriting(entry.target);
+            }
+          });
+        }, {
+          root: wrapper,
+          threshold: 0.25
+        });
+
+        allQuotes.forEach(function(el) {
+          hwObserver.observe(el);
+        });
+      })();
+
+
+      // ============================================
+      // SECTION TRACKING
+      // ============================================
+      var sectionObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var index = Array.from(sections).indexOf(entry.target);
+            if (index !== -1) {
+              currentSection = index;
+              updateStepper(index);
+              updateProgressBar(index);
+            }
+          }
+        });
+      }, {
+        root: wrapper,
+        threshold: 0.5
+      });
+
+      sections.forEach(function(section) { sectionObserver.observe(section); });
+
+
+      // ============================================
+      // VERTICAL STEPPER
+      // ============================================
+      function updateStepper(index) {
+        stepperDots.forEach(function(dot, i) {
+          var isActive = i === index;
+          dot.classList.toggle('active', isActive);
+          if (isActive) {
+            dot.setAttribute('aria-current', 'step');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
+        });
+        sections.forEach(function(section, i) {
+          section.classList.toggle('is-current', i === index);
+        });
+        var progressPercent = (index / (sections.length - 1)) * 100;
+        stepperProgress.style.height = progressPercent + '%';
+      }
+
+      function updateProgressBar(index) {
+        var progress = ((index + 1) / sections.length) * 100;
+        progressBar.style.width = progress + '%';
+      }
+
+      // Stepper dot clicks
+      stepperDots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          var index = parseInt(dot.getAttribute('data-index'));
+          goToSection(index);
+        });
+      });
+
+
+      // ============================================
+      // KEYBOARD NAVIGATION (HORIZONTAL RTL)
+      // ============================================
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSection(currentSection + 1);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSection(currentSection - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSection(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSection(sections.length - 1);
+        }
+      });
+
+
+      // ============================================
+      // ANIMATED COUNTERS (GSAP-powered)
+      // ============================================
+      var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !entry.target.dataset.counted) {
+            entry.target.dataset.counted = 'true';
+            animateCounter(entry.target);
+          }
+        });
+      }, {
+        root: wrapper,
+        threshold: 0.5
+      });
+
+      document.querySelectorAll('.counter').forEach(function(el) { counterObserver.observe(el); });
+
+      function animateCounter(el) {
+        var target = parseFloat(el.getAttribute('data-target'));
+        var decimals = parseInt(el.getAttribute('data-decimals') || '0');
+        var obj = { val: 0 };
+
+        gsap.to(obj, {
+          val: target,
+          duration: 2,
+          ease: 'power2.out',
+          onUpdate: function() {
+            el.textContent = obj.val.toFixed(decimals);
+          },
+          onComplete: function() {
+            el.textContent = target % 1 === 0 && decimals === 0
+              ? target.toString()
+              : target.toFixed(decimals);
+          }
+        });
+      }
+
+
+      // ============================================
+      // SLIDE 4 — VERTICAL TIMELINE ANIMATION
+      // ============================================
+      var principlesObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !entry.target.dataset.animated) {
+            entry.target.dataset.animated = 'true';
+            animatePrinciplesTimeline();
+          }
+        });
+      }, { root: wrapper, threshold: 0.25 });
+
+      var principlesSection = document.getElementById('section-4');
+      if (principlesSection) principlesObserver.observe(principlesSection);
+
+      function animatePrinciplesTimeline() {
+        var tl = gsap.timeline({ delay: 0.3 });
+        var lineFill = document.getElementById('principlesLineFill');
+        var items = document.querySelectorAll('.tl-item');
+
+        items.forEach(function(item, i) {
+          var fillPercent = ((i + 1) / items.length) * 100;
+          var node = item.querySelector('.tl-node');
+          var isOdd = i % 2 === 0;
+
+          // Line draws to this node
+          tl.to(lineFill, { height: fillPercent + '%', duration: 0.5, ease: 'power2.inOut' });
+
+          // Node pops in
+          tl.fromTo(node,
+            { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2)' },
+            '-=0.25'
+          );
+
+          // Card slides in from side
+          tl.fromTo(item,
+            { opacity: 0, x: isOdd ? 50 : -50 },
+            { opacity: 1, x: 0, duration: 0.55, ease: 'power2.out' },
+            '-=0.2'
+          );
+        });
+      }
+
+
+      // ============================================
+      // ANIMATED GEOMETRIC BACKGROUNDS
+      // ============================================
+      var shapeConfigs = {
+        'section-0': { colors: ['#FF6B6B', '#FFD93D', '#B8A9C9', '#11999E'], shapes: ['hexagon', 'ring', 'triangle'] },
+        'section-1': { colors: ['#FF6B6B', '#E85555', '#FFD93D', '#0D7377'], shapes: ['triangle', 'circle', 'diamond'] },
+        'section-2': { colors: ['#FFD93D', '#FFFFFF', '#11999E', '#B8A9C9'], shapes: ['hexagon', 'plus', 'circle'] },
+        'section-3': { colors: ['#B8A9C9', '#1B1464', '#FFD93D', '#FF6B6B'], shapes: ['diamond', 'circle', 'triangle'] },
+        'section-4': { colors: ['#FF6B6B', '#FFD93D', '#0D7377', '#B8A9C9'], shapes: ['hexagon', 'ring', 'circle'] },
+        'section-5': { colors: ['#FFD93D', '#FFFFFF', '#B8A9C9', '#FF6B6B'], shapes: ['triangle', 'diamond', 'circle'] },
+        'section-6': { colors: ['#0D7377', '#11999E', '#FFD93D', '#E8F4FD'], shapes: ['hexagon', 'circle', 'plus'] },
+        'section-7': { colors: ['#FF6B6B', '#FFD93D', '#11999E', '#B8A9C9'], shapes: ['triangle', 'ring', 'diamond'] },
+        'section-8': { colors: ['#FFD93D', '#FF6B6B', '#FFFFFF', '#11999E'], shapes: ['circle', 'hexagon', 'diamond'] },
+        'section-9': { colors: ['#FFFFFF', '#0A3D62', '#0D7377', '#FFD93D'], shapes: ['triangle', 'plus', 'circle'] },
+        'section-10': { colors: ['#1B1464', '#FF6B6B', '#FFD93D', '#B8A9C9'], shapes: ['hexagon', 'diamond', 'ring'] },
+        'section-11': { colors: ['#FFD93D', '#FF6B6B', '#B8A9C9', '#11999E'], shapes: ['circle', 'hexagon', 'triangle', 'diamond'] }
+      };
+
+      var svgShapes = {
+        circle: function(c) { return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="0.6"/></svg>'; },
+        hexagon: function(c) { return '<svg viewBox="0 0 100 100"><polygon points="50,3 93,25 93,75 50,97 7,75 7,25" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="0.6"/></svg>'; },
+        triangle: function(c) { return '<svg viewBox="0 0 100 100"><polygon points="50,8 92,92 8,92" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="0.6"/></svg>'; },
+        diamond: function(c) { return '<svg viewBox="0 0 100 100"><polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="0.6"/></svg>'; },
+        plus: function(c) { return '<svg viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="88" stroke="' + c + '" stroke-width="2.5" opacity="0.5"/><line x1="12" y1="50" x2="88" y2="50" stroke="' + c + '" stroke-width="2.5" opacity="0.5"/></svg>'; },
+        ring: function(c) { return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="' + c + '" stroke-width="2" opacity="0.5"/><circle cx="50" cy="50" r="22" fill="none" stroke="' + c + '" stroke-width="1" opacity="0.3"/></svg>'; }
+      };
+
+      function generateGeoBackgrounds() {
+        sections.forEach(function(section) {
+          var id = section.id;
+          var config = shapeConfigs[id];
+          if (!config) return;
+          if (section.querySelector('.geo-bg')) return;
+
+          var container = document.createElement('div');
+          container.className = 'geo-bg';
+
+          var count = 7;
+          for (var i = 0; i < count; i++) {
+            var shapeType = config.shapes[i % config.shapes.length];
+            var color = config.colors[i % config.colors.length];
+            var size = 50 + Math.random() * 150;
+
+            var el = document.createElement('div');
+            el.className = 'geo-shape';
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            el.style.top = (Math.random() * 80 + 5) + '%';
+            el.style.left = (Math.random() * 80 + 5) + '%';
+            el.innerHTML = svgShapes[shapeType](color);
+
+            container.appendChild(el);
+          }
+
+          section.insertBefore(container, section.firstChild);
+
+          // Animate each shape
+          var shapes = container.querySelectorAll('.geo-shape');
+          shapes.forEach(function(shape, idx) {
+            gsap.set(shape, { opacity: 0, rotation: Math.random() * 360 });
+
+            // Fade in when section enters viewport
+            var shapeObs = new IntersectionObserver(function(entries) {
+              entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                  gsap.to(shape, {
+                    opacity: 0.12 + Math.random() * 0.13,
+                    duration: 0.8 + Math.random() * 0.8,
+                    delay: idx * 0.1,
+                    ease: 'power2.out'
+                  });
+                }
+              });
+            }, { root: wrapper, threshold: 0.15 });
+            shapeObs.observe(section);
+
+            // Continuous slow rotation
+            gsap.to(shape, {
+              rotation: '+=' + (Math.random() > 0.5 ? 360 : -360),
+              duration: 25 + Math.random() * 25,
+              ease: 'none',
+              repeat: -1
+            });
+
+            // Continuous drift
+            gsap.to(shape, {
+              x: 'random(-35, 35)',
+              y: 'random(-30, 30)',
+              duration: 8 + Math.random() * 10,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+              delay: Math.random() * 4
+            });
+
+            // Subtle scale pulse
+            gsap.to(shape, {
+              scale: 0.75 + Math.random() * 0.5,
+              duration: 6 + Math.random() * 6,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+              delay: Math.random() * 3
+            });
+          });
+        });
+      }
+
+      generateGeoBackgrounds();
+
+
+      // ============================================
+      // FLOATING ANIMATION FOR AL-ACCENT-CIRCLE
+      // ============================================
+      gsap.to('.al-accent-circle', {
+        y: -12,
+        x: 5,
+        duration: 6,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true
+      });
+
+
+      // ============================================
+      // INITIAL STATE
+      // ============================================
+      updateStepper(0);
+      updateProgressBar(0);
+    });
+  </script>
+
+</body>
+</html>
